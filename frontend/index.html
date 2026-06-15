@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - MetroPT-3</title>
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/frontend/style.css">
+</head>
+<body>
+    <div class="sidebar">
+        <h1>🚆 Controle do Painel</h1>
+        
+        <h2>📅 Filtro de Período</h2>
+        <label>Data Inicial:</label>
+        <input type="date" id="date-start">
+        <label>Data Final:</label>
+        <input type="date" id="date-end">
+        <div id="date-error" class="error">Selecione um intervalo válido.</div>
+        <button onclick="applyFilters()">Aplicar Filtro</button>
+
+        <h2>📊 Dispersão Dinâmica</h2>
+        <label>Eixo X (Horizontal):</label>
+        <select id="scatter-x"></select>
+        <label>Eixo Y (Vertical):</label>
+        <select id="scatter-y"></select>
+
+        <h2>📈 Série Temporal</h2>
+        <label>Variável Explorada:</label>
+        <select id="timeline-var"></select>
+    </div>
+
+    <div class="main-content">
+        <div class="project-info">
+            <h2>📝 Sobre o Projeto</h2>
+            <p><strong>Descrição:</strong> Aplicação de manutenção preditiva para detecção de falhas no sistema pneumático de um trem urbano.</p>
+            <p><strong>Dataset:</strong> MetroPT-3 (Compressor de Ar). Contém 15 variáveis de sensores analógicos e digitais coletados em alta frequência.</p>
+            <p><strong>Algoritmo Utilizado:</strong> <b>DBSCAN (Density-Based Spatial Clustering of Applications with Noise)</b>. Foi escolhido por não exigir o número de clusters a priori e ser excelente para isolar ruídos atípicos em espaços de alta dimensionalidade de forma não supervisionada.</p>
+            <p><strong>Conclusão:</strong> A análise demonstra que oscilações bruscas na pressão (TP2) combinadas com picos de temperatura do óleo formam clusters isolados (anomalias). O monitoramento contínuo permite identificar o padrão sistêmico instantes antes das paradas operacionais.</p>
+        </div>
+
+        <div class="metrics">
+            <div class="card"><h3>Pontos Analisados</h3><h2 id="total-points">Carregando...</h2></div>
+            <div class="card"><h3>Anomalias</h3><h2 id="total-anomalies" class="danger">...</h2></div>
+            <div class="card"><h3>Risco</h3><h2 id="risk-rate">...</h2></div>
+        </div>
+        
+        <div class="chart-row">
+            <div class="chart-container"><div id="scatter-chart" class="chart"></div></div>
+            <div class="chart-container"><div id="timeline-chart" class="chart"></div></div>
+        </div>
+        
+        <div class="chart-row" style="height: 600px;">
+            <div class="chart-container"><div id="corr-chart" class="chart"></div></div>
+        </div>
+
+        <div class="chart-row" style="height: 350px;">
+            <div class="chart-container">
+                <h3 style="color:#94a3b8; margin:0 0 15px 0; font-size:1rem;">📋 Registros Anômalos Detectados (Amostra de 50)</h3>
+                <div id="anomaly-table" class="chart"></div>
+            </div>
+        </div>
+
+        <div class="project-info" style="margin-top: 25px; margin-bottom: 0;">
+            <h2>📖 Dicionário de Dados</h2>
+            <div style="display: flex; gap: 40px;">
+                <div style="flex: 1;">
+                    <p><strong>Variáveis Analógicas:</strong></p>
+                    <ul style="color: #cbd5e1; font-size: 0.95rem; line-height: 1.5; padding-left: 20px;">
+                        <li><b>TP2:</b> Pressão no compressor (bar).</li>
+                        <li><b>TP3:</b> Pressão no painel pneumático principal (bar).</li>
+                        <li><b>H1:</b> Pressão interna das válvulas (bar).</li>
+                        <li><b>DV_pressure:</b> Queda de pressão nas torres de secagem (bar).</li>
+                        <li><b>Reservoirs:</b> Pressão armazenada nos reservatórios do trem (bar).</li>
+                        <li><b>Oil_temperature:</b> Temperatura do óleo de lubrificação (°C).</li>
+                        <li><b>Motor_current:</b> Corrente elétrica consumida pelo motor (A).</li>
+                    </ul>
+                </div>
+                <div style="flex: 1;">
+                    <p><strong>Variáveis Digitais (Booleanas):</strong></p>
+                    <ul style="color: #cbd5e1; font-size: 0.95rem; line-height: 1.5; padding-left: 20px;">
+                        <li><b>COMP:</b> Estado de operação do compressor.</li>
+                        <li><b>DV_eletric:</b> Sinal elétrico da válvula de descarga.</li>
+                        <li><b>Towers:</b> Operação das torres de secagem.</li>
+                        <li><b>MPG:</b> Válvula principal (Main Pneumatic Generator).</li>
+                        <li><b>LPS:</b> Pressostato de baixa pressão (Low Pressure Switch).</li>
+                        <li><b>Pressure_switch:</b> Estado do pressostato geral.</li>
+                        <li><b>Oil_level:</b> Alarme do nível de óleo.</li>
+                        <li><b>Caudal_impulses:</b> Pulsos lógicos do fluxo de ar.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/frontend/script.js"></script>
+</body>
+</html>
