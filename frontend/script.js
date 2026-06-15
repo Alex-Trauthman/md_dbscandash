@@ -91,8 +91,8 @@ async function applyFilters() {
     const diffTime = de - ds;
     const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)); 
     
-    if (diffDays > 7 || diffDays < 0) {
-        err.innerText = "Selecione um intervalo válido de no máximo 7 dias para evitar travamentos.";
+    if (diffDays > 20 || diffDays < 0) {
+        err.innerText = "Selecione um intervalo válido de no máximo 20 dias para evitar travamentos.";
         err.style.display = 'block';
         return;
     }
@@ -187,39 +187,60 @@ function drawCorrelation() {
     Plotly.newPlot('corr-chart', data, layout, {responsive: true});
 }
 
+let currentTable = null;
+
 function drawTable() {
     if (!globalData) return;
     
     let anom = globalData.anomaly;
     if(!anom.time || anom.time.length === 0) {
-        document.getElementById('anomaly-table').innerHTML = '<p style="color:#94a3b8; text-align:center;">Nenhuma anomalia no período selecionado.</p>';
+        if(currentTable) { currentTable.destroy(); $('#anomaly-table').empty(); }
+        document.getElementById('anomaly-table').innerHTML = '<tbody><tr><td style="color:#000; text-align:center;">Nenhuma anomalia no período selecionado.</td></tr></tbody>';
         return;
     }
 
-    let limit = Math.min(anom.time.length, 50);
-    let cols = ['time', 'TP2', 'TP3', 'Oil_temperature', 'Motor_current', 'COMP'];
-    let values = cols.map(c => anom[c].slice(0, limit));
+    if (currentTable) {
+        currentTable.destroy();
+        $('#anomaly-table').empty();
+    }
 
-    let data = [{
-        type: 'table',
-        header: {
-            values: cols.map(c => `<b>${getLabel(c)}</b>`),
-            align: "center",
-            line: {width: 1, color: '#334155'},
-            fill: {color: '#1e293b'},
-            font: {family: "Inter", size: 12, color: "#f8fafc"}
-        },
-        cells: {
-            values: values,
-            align: "center",
-            line: {color: '#334155', width: 1},
-            fill: {color: '#0f172a'},
-            font: {family: "Inter", size: 11, color: "#cbd5e1"}
+    let allCols = columnsList.filter(c => c !== 'time');
+    let tableCols = [{title: 'Data / Hora'}].concat(allCols.map(c => ({title: getLabel(c)})));
+
+    let tableData = [];
+    for (let i = 0; i < anom.time.length; i++) {
+        let row = [anom.time[i]];
+        for (let c of allCols) {
+            row.push(anom[c][i]);
         }
-    }];
+        tableData.push(row);
+    }
 
-    let layout = JSON.parse(JSON.stringify(layoutBase));
-    layout.margin = { t: 0, l: 0, r: 0, b: 0 };
+    let mainCols = ['time', 'TP2', 'TP3', 'DV_pressure', 'Oil_temperature', 'Motor_current', 'COMP'];
+    let colDefs = tableCols.map((c, i) => {
+        let isMain = false;
+        if (c.title === 'Data / Hora') isMain = true;
+        for (let mc of mainCols) {
+            if (getLabel(mc) === c.title) isMain = true;
+        }
+        return { targets: i, visible: isMain };
+    });
 
-    Plotly.newPlot('anomaly-table', data, layout, {responsive: true});
+    currentTable = $('#anomaly-table').DataTable({
+        data: tableData,
+        columns: tableCols,
+        columnDefs: colDefs,
+        pageLength: 10,
+        lengthMenu: [[10, 25, 50, -1], [10, 25, 50, "Todos"]],
+        dom: '<"top"lfB>rt<"bottom"ip><"clear">',
+        buttons: [
+            {
+                extend: 'colvis',
+                text: '👁️ Expandir/Ocultar Colunas'
+            }
+        ],
+        language: {
+            url: "https://cdn.datatables.net/plug-ins/1.13.6/i18n/pt-BR.json"
+        }
+    });
 }

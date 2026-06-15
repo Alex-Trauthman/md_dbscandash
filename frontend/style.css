@@ -19,3 +19,17 @@ button:hover { background: #0ea5e9; }
 .chart-container { background: rgba(30, 41, 59, 0.7); padding: 15px; border-radius: 16px; flex: 1; border: 1px solid rgba(255, 255, 255, 0.1); display: flex; flex-direction: column;}
 .chart { flex: 1; min-height: 0; }
 .error { color: #ef4444; font-size: 0.9rem; margin-top: 10px; display: none; font-weight: 600;}
+
+/* DataTables Overrides to avoid inheriting dark mode styles */
+.dataTables_wrapper label { color: #000; display: inline-block; margin: 0; font-weight: bold; }
+.dataTables_wrapper select, .dataTables_wrapper input { background: #fff; color: #000; border: 1px solid #ccc; width: auto; display: inline-block; padding: 4px; border-radius: 4px; margin-left: 5px; margin-right: 5px; }
+.dataTables_wrapper .dataTables_info, .dataTables_wrapper .dataTables_paginate { color: #000 !important; }
+.dataTables_wrapper .paginate_button { color: #000 !important; }
+
+/* DataTables Buttons (ColVis) */
+.dataTables_wrapper .dt-buttons .dt-button { background: #e2e8f0 !important; color: #000 !important; border: 1px solid #cbd5e1 !important; border-radius: 6px; padding: 6px 12px; font-weight: bold; }
+.dataTables_wrapper .dt-buttons .dt-button:hover { background: #cbd5e1 !important; }
+div.dt-button-collection { background: #ffffff !important; padding: 0 !important; border-radius: 8px !important; box-shadow: 0 5px 15px rgba(0,0,0,0.3) !important; border: 1px solid #ccc !important; }
+div.dt-button-collection .dt-button { background: #ffffff !important; color: #000 !important; border: none !important; border-bottom: 1px solid #f1f5f9 !important; text-align: left !important; padding: 8px 15px !important; width: 100% !important; margin: 0 !important; box-sizing: border-box !important;}
+div.dt-button-collection .dt-button:hover { background: #f8fafc !important; color: #0f172a !important; }
+div.dt-button-collection .dt-button.active { background: #e0f2fe !important; color: #0284c7 !important; font-weight: bold; }

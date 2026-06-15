@@ -57,9 +57,13 @@ def get_dashboard_data(start: str = Query(...), end: str = Query(...)):
     normal_df = filtered[~filtered['Anomalia']]
     anomaly_df = filtered[filtered['Anomalia']]
     
-    corr_df = filtered[columns + ['Anomalia']].copy()
-    corr_df['Anomalia'] = corr_df['Anomalia'].astype(int)
-    corr_matrix = corr_df.corr().fillna(0).to_dict()
+    corr_features = columns.copy()
+    if 'Anomalia' in filtered.columns:
+        corr_features.append('Anomalia')
+    
+    # fillna(0) previne que variáveis constantes (ex: Oil_level = 1 o tempo todo) gerem NaN e quebrem o Heatmap
+    corr_df = filtered[corr_features].corr().fillna(0)
+    corr_matrix = corr_df.to_dict()
     
     def df_to_dict(d):
         res = {c: d[c].tolist() for c in columns}

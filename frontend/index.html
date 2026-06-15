@@ -4,7 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard - MetroPT-3</title>
-    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <script src="https://cdn.plot.ly/plotly-2.24.1.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.4.1/css/buttons.dataTables.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/frontend/style.css">
 </head>
@@ -55,10 +57,12 @@
             <div class="chart-container"><div id="corr-chart" class="chart"></div></div>
         </div>
 
-        <div class="chart-row" style="height: 350px;">
-            <div class="chart-container">
-                <h3 style="color:#94a3b8; margin:0 0 15px 0; font-size:1rem;">📋 Registros Anômalos Detectados (Amostra de 50)</h3>
-                <div id="anomaly-table" class="chart"></div>
+        <div class="chart-row" style="height: auto; margin-bottom: 30px;">
+            <div class="chart-container" style="padding: 25px;">
+                <h3 style="color:#94a3b8; margin:0 0 15px 0; font-size:1rem;">📋 Registros Anômalos Detectados</h3>
+                <div style="background: white; padding: 15px; border-radius: 8px;">
+                    <table id="anomaly-table" class="display" style="width:100%; color: #000;"></table>
+                </div>
             </div>
         </div>
 
@@ -84,16 +88,20 @@
                         <li><b>DV_eletric:</b> Sinal elétrico da válvula de descarga.</li>
                         <li><b>Towers:</b> Operação das torres de secagem.</li>
                         <li><b>MPG:</b> Válvula principal (Main Pneumatic Generator).</li>
-                        <li><b>LPS:</b> Pressostato de baixa pressão (Low Pressure Switch).</li>
                         <li><b>Pressure_switch:</b> Estado do pressostato geral.</li>
-                        <li><b>Oil_level:</b> Alarme do nível de óleo.</li>
-                        <li><b>Caudal_impulses:</b> Pulsos lógicos do fluxo de ar.</li>
+                        <li><b>Oil_level:</b> Nível de óleo do compressor.</li>
+                        <li><b>Caudal_impulses:</b> Sensor de fluxo/vazão.</li>
+                        <li><b>LPS:</b> Pressostato de Baixa Pressão.</li>
                     </ul>
                 </div>
             </div>
         </div>
     </div>
 
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.1/js/dataTables.buttons.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.colVis.min.js"></script>
     <script src="/frontend/script.js"></script>
 </body>
 </html>
